@@ -146,10 +146,11 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden absolute top-full left-0 w-full glass-nav border-b border-white/5 px-6 py-6"
+            initial={{ opacity: 0, y: -15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="lg:hidden absolute top-full left-0 w-full glass-nav border-b border-white/5 px-6 py-6 z-[99] overflow-hidden"
           >
             <div className="flex flex-col gap-4">
               {navItems.map((item) => (
